@@ -16,7 +16,6 @@
 
 #include<bits/stdc++.h>
 using namespace std;
-
 int main()
 {
     double income;
@@ -64,3 +63,4 @@ int main()
 
     return 0;
 }
+
