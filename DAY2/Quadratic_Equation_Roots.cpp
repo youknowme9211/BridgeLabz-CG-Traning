@@ -21,7 +21,7 @@
 using namespace std;
 int main()
 {
-    cout << "enter all the vlaues A,B,C to calcualte the roots";
+    cout << "enter all the vlaues A,B,C to calcualte the roots\n";
     double a, b, c;
     cout << "enter A: ";
     cin >> a;
@@ -32,10 +32,33 @@ int main()
 
     if (a == 0)
     {
-        cout << "Not a quadratic equation\n";
+        cout << "not a quadratic equation\n";
         return 0;
     }
     double D = b * b - 4 * a * c;
-    
+    cout << fixed << setprecision(2);
+    cout << "discriminant: " << D << " | nature: ";
 
+    if (D > 0)
+    {
+        cout << "two real roots\n";
+
+        double root1 = (-b + sqrt(D)) / (2 * a);
+        double root2 = (-b - sqrt(D)) / (2 * a);
+
+        cout << "root 1: " << root1 << " | root 2: " << root2 << '\n';
+    }
+    else if (D == 0)
+    {
+        cout << "one repeated real root\n";
+
+        double root = -b / (2 * a);
+        cout << "root: " << root << '\n';
+    }
+    else
+    {
+        cout << "complex(no real roots)\n";
+    }
+
+    return 0;
 }
