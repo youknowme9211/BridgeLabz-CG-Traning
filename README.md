@@ -126,3 +126,53 @@ Expected breakdown:
 `500x2 | 200x1 | 100x1 | 50x1 | 10x1 | 2x1 | 1x1`
 
 The total number of notes and coins required is 8.
+
+---
+
+## Day 4 — 22 December 2026
+
+- [Question 14 — Train arrival 24-hour time addition with day wrap](./DAY4/Train_Arrival.cpp)
+- [Question 15 — Parcel delivery priority lane score assigner](./DAY4/Parcel_Delivery_Priority.cpp)
+
+### Brief Question Descriptions
+
+#### Question 14 — Train arrival 24-hour time addition with day wrap
+
+Calculate the arrival time of a train using its departure time in 24-hour format and journey duration in minutes. Determine the exact arrival time and the number of days passed during the journey.
+
+- Convert the departure time into total minutes and add the journey duration.
+- Calculate the number of complete days using integer division by 1440.
+- Calculate the remaining minutes using the modulo operator.
+- Convert the remaining minutes into hours and minutes.
+- Display the arrival time in `HH:MM` format along with the day offset.
+
+For a departure time of `22:45` and a journey duration of `195 minutes`, the train arrives at `02:00` the following day.
+
+Expected output:
+
+`Arrival Time: 02:00 (+1 day)`
+
+#### Question 15 — Parcel delivery priority lane score assigner
+
+Calculate the priority score of a parcel based on its fragile status, perishable status, express delivery selection and delivery distance.
+
+Assign priority points according to the following conditions:
+
+- Fragile: +40 points.
+- Perishable: +50 points.
+- Express delivery: +30 points.
+- Distance above 200 km: +20 points.
+
+Determine the delivery priority tier based on the total score:
+
+- Tier-1 Urgent: Score greater than or equal to 80.
+- Tier-2 Fast: Score between 40 and 79.
+- Tier-3 Standard: Score below 40.
+
+Use independent if statements to calculate the cumulative priority score and an if-else ladder to determine the delivery tier.
+
+For a fragile, non-perishable parcel with express delivery and a distance of `250 km`, the total priority score is `90` (40 + 30 + 20).
+
+Expected output:
+
+`Priority Score: 90 | Tier: Tier-1 Urgent`
