@@ -176,3 +176,143 @@ For a fragile, non-perishable parcel with express delivery and a distance of `25
 Expected output:
 
 `Priority Score: 90 | Tier: Tier-1 Urgent`
+
+
+---
+
+## Day 5 — 23 December 2026
+
+- [Question 16 — Spiral clockwise warehouse shelf walk](./DAY5/Spiral_Clockwise.cpp)
+- [Question 17 — Grid 90-degree clockwise floor plan rotator](./DAY5/Grid_90_Degree.cpp)
+- [Question 18 — Terrain map saddle-point lookout spotter](./DAY5/Terrain_Map_Saddle.cpp)
+- [Question 19 — Number triangle Pascal rows builder](./DAY5/Number_Triangle_Pascal.cpp)
+- [Question 20 — Daily profit best unbroken streak total](./DAY5/Daily_Profit_Best.cpp)
+
+### Brief Question Descriptions
+
+#### Question 16 — Spiral clockwise warehouse shelf walk
+
+Traverse a two-dimensional warehouse shelf matrix in clockwise spiral order, ensuring that every element is visited exactly once.
+
+Maintain four boundaries and update them after each traversal:
+
+- Traverse the top row from left to right and increment `top`.
+- Traverse the right column from top to bottom and decrement `right`.
+- Traverse the bottom row from right to left and decrement `bottom`.
+- Traverse the left column from bottom to top and increment `left`.
+
+Repeat the process until all elements have been visited.
+
+For the following 3 × 3 matrix:
+
+```text
+1 2 3
+4 5 6
+7 8 9
+```
+
+Expected output:
+
+`Spiral Order: 1 2 3 6 9 8 7 4 5`
+
+#### Question 17 — Grid 90-degree clockwise floor plan rotator
+
+Rotate a square matrix by 90 degrees clockwise without creating an additional matrix.
+
+Perform the rotation using the following steps:
+
+- Transpose the matrix by swapping `arr[i][j]` with `arr[j][i]`.
+- Keep the main diagonal elements unchanged during transposition.
+- Reverse each row of the transposed matrix.
+- Display the final rotated matrix.
+
+For the following 3 × 3 matrix:
+
+```text
+1 2 3
+4 5 6
+7 8 9
+```
+
+Expected output:
+
+```text
+7 4 1
+8 5 2
+9 6 3
+```
+
+#### Question 18 — Terrain map saddle-point lookout spotter
+
+Find a saddle point in a two-dimensional elevation matrix by checking each element against the other elements in its corresponding row and column.
+
+An element must satisfy both conditions:
+
+- It must be strictly the smallest element in its row.
+- It must be strictly the largest element in its column.
+
+Display the saddle point along with its position using 1-based row and column indexing. If no such element exists, display `No Saddle Point`.
+
+For the following elevation matrix:
+
+```text
+3  7  8
+9  11 13
+15 16 17
+```
+
+The element `15` is the smallest in its row and the largest in its column.
+
+Expected output:
+
+`Saddle Point: 15 at (Row 3, Col 1)`
+
+#### Question 19 — Number triangle Pascal rows builder
+
+Generate and display Pascal's Triangle for a user-defined number of rows using a two-dimensional array or vector.
+
+Construct the triangle according to the following rules:
+
+- Every row starts and ends with `1`.
+- Each subsequent row contains one additional element.
+- Every inner element is calculated by adding the two corresponding elements from the previous row.
+
+Use the following formula to calculate inner elements:
+
+`arr[i][j] = arr[i-1][j-1] + arr[i-1][j]`
+
+For an input of `5` rows, generate the first five rows of Pascal's Triangle.
+
+Expected output:
+
+```text
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+```
+
+#### Question 20 — Daily profit best unbroken streak total
+
+Calculate the maximum sum of a contiguous subarray representing daily profits and losses using Kadane's Algorithm.
+
+Maintain two variables to track the running sum and the highest sum encountered.
+
+Perform the following operations:
+
+- Initialize the current sum to `0`.
+- Initialize the highest sum to the first element of the array.
+- Add each element to the current sum.
+- Update the highest sum whenever the current sum exceeds it.
+- Reset the current sum to `0` whenever it becomes negative.
+
+For the daily profit and loss array:
+
+`[-2, 1, -3, 4, -1, 2, 1, -5]`
+
+The maximum contiguous subarray is `[4, -1, 2, 1]`, producing a total of `6` (4 - 1 + 2 + 1).
+
+Expected output:
+
+`Best Unbroken Streak Total: 6`
