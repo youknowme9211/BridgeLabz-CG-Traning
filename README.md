@@ -179,7 +179,6 @@ Expected output:
 
 
 ---
-
 ## Day 5 — 23 December 2026
 
 - [Question 16 — Spiral clockwise warehouse shelf walk](./DAY5/Spiral_Clockwise.cpp)
@@ -187,6 +186,9 @@ Expected output:
 - [Question 18 — Terrain map saddle-point lookout spotter](./DAY5/Terrain_Map_Saddle.cpp)
 - [Question 19 — Number triangle Pascal rows builder](./DAY5/Number_Triangle_Pascal.cpp)
 - [Question 20 — Daily profit best unbroken streak total](./DAY5/Daily_Profit_Best.cpp)
+- [Question 21 — Grid row and column zero cleaner](./DAY5/Grid_Row_Zero_Cleaner.cpp)
+- [Question 22 — Stock price single buy-then-sell best profit](./DAY5/Stock_Price_Single.cpp)
+- [Question 23 — Number line longest consecutive run spotter](./DAY5/Number_Line_Longest_Consecutive.cpp)
 
 ### Brief Question Descriptions
 
@@ -221,7 +223,7 @@ Rotate a square matrix by 90 degrees clockwise without creating an additional ma
 
 Perform the rotation using the following steps:
 
-- Transpose the matrix by swapping `arr[i][j]` with `arr[j][i]`.
+- Transpose the matrix by swapping `arr[i][j]` with `arr[j][i]` for elements above the main diagonal.
 - Keep the main diagonal elements unchanged during transposition.
 - Reverse each row of the transposed matrix.
 - Display the final rotated matrix.
@@ -316,3 +318,96 @@ The maximum contiguous subarray is `[4, -1, 2, 1]`, producing a total of `6` (4 
 Expected output:
 
 `Best Unbroken Streak Total: 6`
+
+#### Question 21 — Grid row and column zero cleaner
+
+Modify a two-dimensional matrix such that if an element is zero, its entire corresponding row and column are converted to zero.
+
+Use two boolean vectors to keep track of the rows and columns containing original zero elements.
+
+Perform the following operations:
+
+- Initialize the row and column vectors with `false`.
+- Traverse the matrix to identify elements containing `0`.
+- Mark the corresponding row and column as `true`.
+- Traverse the matrix again and set an element to `0` if either its row or column is marked as `true`.
+- Display the final modified matrix.
+
+For the following 3 × 3 matrix:
+
+```text
+1 1 1
+1 0 1
+1 1 1
+```
+
+The zero at position `(1, 1)` using 0-based indexing causes the entire second row and second column to become zero.
+
+Expected output:
+
+```text
+1 0 1
+0 0 0
+1 0 1
+```
+
+#### Question 22 — Stock price single buy-then-sell best profit
+
+Calculate the maximum possible profit from a single stock transaction by buying a share on one day and selling it strictly on a later day.
+
+Maintain the minimum stock price encountered so far and the maximum profit obtained during traversal.
+
+Perform the following operations:
+
+- Initialize the minimum buying price to the first element of the array.
+- Initialize the maximum profit to `0`.
+- Calculate the potential profit for each subsequent day.
+- Update the maximum profit, buying price and selling price whenever a better trade is found.
+- Update the minimum buying price whenever a lower stock price is encountered.
+- Return `0` if no profitable transaction is possible.
+
+Use the following formula to calculate profit:
+
+`profit = current_price - min_price`
+
+For the following daily stock prices:
+
+`[70, 15, 50, 30, 65, 40]`
+
+The maximum profit is obtained by purchasing the stock on Day 2 at Rs 15 and selling it on Day 5 at Rs 65.
+
+`Maximum Profit = 65 - 15 = 50`
+
+Expected output:
+
+`Best Trade Profit: Rs 50 (Buy @ Rs 15, Sell @ Rs 65)`
+
+#### Question 23 — Number line longest consecutive run spotter
+
+Find the length of the longest consecutive whole-number sequence present in an unsorted array of badge numbers.
+
+Sort the array in ascending order and maintain two variables to track the current consecutive streak and the longest streak encountered.
+
+Perform the following operations:
+
+- Sort the array in ascending order.
+- Initialize the current count and maximum count to `1` for a non-empty array.
+- Compare each element with its previous element.
+- Ignore duplicate elements without breaking or increasing the current streak.
+- Increase the current count if the current element is exactly one greater than the previous element.
+- Reset the current count to `1` whenever the consecutive sequence breaks.
+- Update the maximum count whenever a longer consecutive sequence is encountered.
+
+For the following badge numbers:
+
+`[100, 4, 200, 1, 3, 2]`
+
+After sorting:
+
+`[1, 2, 3, 4, 100, 200]`
+
+The longest consecutive sequence is `[1, 2, 3, 4]`, having a length of `4`.
+
+Expected output:
+
+`Longest Consecutive Run Length: 4`
