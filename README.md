@@ -411,3 +411,50 @@ The longest consecutive sequence is `[1, 2, 3, 4]`, having a length of `4`.
 Expected output:
 
 `Longest Consecutive Run Length: 4`
+
+## Day 6 — 24 December 2026
+
+- [Question 24 — Hollow symmetrical diamond star frame printer](./DAY6/Hollow_Symmetrical_Diamond.cpp)
+
+### Brief Question Descriptions
+
+#### Question 24 — Hollow symmetrical diamond star frame printer
+
+Generate a symmetrical hollow diamond pattern using nested loops, ensuring that only the outer boundaries contain stars while the inner positions remain empty.
+
+Divide the diamond into two halves and perform the following operations:
+
+- Initialize the half-height of the diamond to `4`.
+- Generate the upper half by iterating from `1` to `n`.
+- Generate the lower half by iterating from `n - 1` to `1`.
+- Print leading spaces to maintain symmetrical alignment.
+- Print stars only at the first and last positions of each row.
+- Fill the remaining inner positions with spaces to create a hollow structure.
+- Avoid repeating the middle row while generating the lower half.
+
+Use the following formulas:
+
+- Total number of rows: `2 * n - 1`
+- Leading spaces: `n - i`
+- Width of each row: `2 * i - 1`
+- Star boundary condition: `j == 1 || j == 2 * i - 1`
+
+For the following half-height:
+
+`n = 4`
+
+The total number of rows will be:
+
+`2 * 4 - 1 = 7`
+
+Expected output:
+
+```text
+   *
+  * *
+ *   *
+*     *
+ *   *
+  * *
+   *
+```
