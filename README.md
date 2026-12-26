@@ -458,3 +458,61 @@ Expected output:
   * *
    *
 ```
+
+## Day 7 — 26 December 2026
+
+* [Question 25 — Bank deposit batch multi-rule filter with early abort](DAY7/Bank_Deposit_Batch.cpp)
+* [Question 26 — Number factorization prime building blocks printer](DAY7/Number_Factorization.cpp)
+
+### Brief Question Descriptions
+
+#### Question 25 — Bank deposit batch multi-rule filter with early abort
+
+Process a batch of bank deposit slips while skipping canceled entries and aborting the audit immediately if an emergency freeze code appears.
+
+Handle each entry in the log according to the following rules:
+
+* **Canceled Skip (`0`):** Print a skip message and use `continue` to move to the next slip without adding it to the total.
+* **Emergency Halt (`99999`):** Print a freeze warning and use `break` to stop processing the rest of the batch immediately.
+* **Valid Slip:** Add the deposit amount to the running total.
+
+For the following deposit log:
+
+```text
+[500, 0, 1200, 99999, 300]
+```
+
+The slip `0` is skipped, `99999` halts the loop before `300` is processed, and only `500` and `1200` are counted.
+
+Expected output:
+
+```text
+Skipped canceled slip
+Emergency freeze triggered!
+Audited Valid Total: Rs 1700
+```
+
+#### Question 26 — Number factorization prime building blocks printer
+
+Break a positive whole number into its prime factors in ascending order (with repetition) using repeated trial division.
+
+Perform the following operations:
+
+* Iterate divisor `i` starting from `2` while `i * i <= num`.
+* While `num` is divisible by `i`, record `i` as a prime factor and divide `num` by `i`.
+* After the loop finishes, if the remaining `num` is greater than `1`, record it as the final prime factor.
+* Display all collected prime factors in ascending sequence.
+
+For the following input number:
+
+```text
+360
+```
+
+Dividing repeatedly by `2`, `3`, and `5` yields the complete prime factorization.
+
+Expected output:
+
+```text
+Prime Factors of 360: [2, 2, 2, 3, 3, 5]
+```
